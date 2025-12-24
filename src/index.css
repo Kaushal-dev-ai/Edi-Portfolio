@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@layer base {
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;700;800&display=swap');
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', sans-serif;
+  }
+
+  body {
+    background-color: #030014; /* Deep space black */
+    color: white;
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(76, 29, 149, 0.08), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.08), transparent 25%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+@layer components {
+  /* Premium Glassmorphism */
+  .glass-panel {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.36)];
+  }
+
+  .glass-button {
+    @apply bg-white/5 hover:bg-white/10 backdrop-blur-md border border-white/10 transition-all duration-300;
+  }
+
+  /* Text Glow Effects */
+  .text-glow {
+    text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+  }
+  
+  .text-glow-purple {
+    text-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+  }
+
+  /* Animated Border Button (preserved from original) */
+  .btn-animate-border {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-animate-border span {
+    position: absolute;
+    display: block;
+  }
+
+  .btn-animate-border span:nth-child(1) {
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #60a5fa);
+    animation: btn-anim-top 2s linear infinite;
+  }
+
+  .btn-animate-border span:nth-child(2) {
+    top: -100%;
+    right: 0;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(180deg, transparent, #a855f7);
+    animation: btn-anim-right 2s linear infinite;
+    animation-delay: 0.5s;
+  }
+
+  .btn-animate-border span:nth-child(3) {
+    bottom: 0;
+    right: -100%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(270deg, transparent, #60a5fa);
+    animation: btn-anim-bottom 2s linear infinite;
+    animation-delay: 1s;
+  }
+
+  .btn-animate-border span:nth-child(4) {
+    bottom: -100%;
+    left: 0;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(360deg, transparent, #a855f7);
+    animation: btn-anim-left 2s linear infinite;
+    animation-delay: 1.5s;
+  }
+}
+
+@keyframes btn-anim-top {
+  0% { left: -100%; }
+  50%, 100% { left: 100%; }
+}
+
+@keyframes btn-anim-right {
+  0% { top: -100%; }
+  50%, 100% { top: 100%; }
+}
+
+@keyframes btn-anim-bottom {
+  0% { right: -100%; }
+  50%, 100% { right: 100%; }
+}
+
+@keyframes btn-anim-left {
+  0% { bottom: -100%; }
+  50%, 100% { bottom: 100%; }
+}
+
+@keyframes spin {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
